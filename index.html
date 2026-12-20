@@ -18,6 +18,10 @@
   header .sub { font-size:19px; color:#C9D6E3; }
   header .lede { font-size:17px; color:#E6ECF2; max-width:680px; margin-top:20px; }
   header .contact { margin-top:28px; font-size:14px; color:#9AA8B6; }
+  header .epigraph { margin:26px 0 0; padding-left:16px; border-left:2px solid #8FB3D9; max-width:560px; }
+  header .epigraph .q { font-family:Georgia,serif; font-style:italic; font-size:20px; color:#fff; margin:0; }
+  header .epigraph .by { font-size:13px; color:#9AA8B6; margin-top:6px; }
+  header .epigraph:has(.q:empty) { display:none; }
   header .contact a { color:#C9D6E3; }
   nav.toc { border-bottom:1px solid var(--rule); background:#fff; position:sticky; top:0; z-index:5; }
   nav.toc .wrap { display:flex; gap:28px; padding-top:14px; padding-bottom:14px; font-size:14px; font-weight:600; flex-wrap:wrap; }
@@ -54,6 +58,10 @@
     <h1>Margaret Doyle</h1>
     <div class="sub">Content strategist, writer, and creative director</div>
     <p class="lede">Translating complex ideas and innovation into stories that people want to read. Informed by research, interviews, data, and the subject matter experts behind the work.</p>
+    <div class="epigraph">
+      <p class="q"><!-- PASTE QUOTE HERE --></p>
+      <div class="by">Muriel Rukeyser, &ldquo;The Speed of Darkness&rdquo;</div>
+    </div>
     <div class="contact"><a href="mailto:maggieedoyle@gmail.com">maggieedoyle@gmail.com</a> · <a href="https://www.linkedin.com/in/magsdoyle/">linkedin.com/in/magsdoyle</a> · <a href="https://whatisyourstory.ca/">whatisyourstory.ca</a></div>
   </div>
 </header>
