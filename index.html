@@ -11,19 +11,28 @@
   body { font-family: Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); line-height:1.55; background:#fff; }
   a { color:var(--accent); }
   .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
-  header.hero { background:var(--dark); color:#fff; padding:72px 0 56px; }
+  header.hero { background:#EEF3F8; color:#14304D; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,54%); align-items:stretch; }
+  header .intro { padding:64px 40px 56px 24px; margin-left:max(0px, calc((100vw - 1080px) / 2)); align-self:center; }
+  .mosaic { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,156px); gap:6px; padding-left:6px; background:#fff; }
+  .mosaic a { display:block; overflow:hidden; position:relative; }
+  .mosaic span { position:absolute; left:0; right:0; bottom:0; padding:26px 10px 8px; font-size:12px; font-weight:600; line-height:1.3; color:#fff; background:linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,0)); }
+  .mosaic small { display:block; font-size:11px; font-weight:400; }
+  .mosaic img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+  .mosaic a:hover img { transform:scale(1.04); }
+  .mosaic .m4 img { object-position:center top; } .mosaic .m6 img { object-position:center bottom; } .mosaic .m1 { grid-row:span 2; } .mosaic .m4, .mosaic .m6 { grid-column:span 2; }
+  @media (prefers-reduced-motion:reduce) { .mosaic img { transition:none; } }
   .eyebrow { font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:600; color:var(--accent); }
-  header .eyebrow { color:#8FB3D9; }
-  header h1 { font-size:clamp(36px,6vw,56px); line-height:1.05; margin:10px 0 6px; letter-spacing:-.01em; }
-  header .sub { font-size:19px; color:#C9D6E3; }
-  header .lede { font-size:17px; color:#E6ECF2; max-width:680px; margin-top:20px; }
+  
+  header h1 { font-size:clamp(36px,4.4vw,54px); line-height:1.05; margin:10px 0 6px; letter-spacing:-.01em; }
+  header .sub { font-size:18px; font-weight:600; color:var(--accent); }
+  header .lede { font-size:17px; color:#33475B; max-width:680px; margin-top:20px; }
   header .contact { margin-top:28px; font-size:14px; color:#9AA8B6; }
   header .epigraph { margin:26px 0 0; padding-left:16px; border-left:2px solid #8FB3D9; max-width:560px; }
   header .epigraph .q { font-family:Georgia,serif; font-style:italic; font-size:20px; color:#fff; margin:0; }
   header .epigraph .by { font-size:13px; color:#9AA8B6; margin-top:6px; }
-  header .contact a { color:#C9D6E3; }
+  header .contact a { color:var(--accent); }
   nav.toc { border-bottom:1px solid var(--rule); background:#fff; position:sticky; top:0; z-index:5; }
-  nav.toc .wrap { display:flex; gap:28px; padding-top:14px; padding-bottom:14px; font-size:14px; font-weight:600; flex-wrap:wrap; }
+  nav.toc .wrap { display:flex; gap:8px 28px; padding-top:14px; padding-bottom:14px; font-size:14px; font-weight:600; flex-wrap:wrap; }
   nav.toc a { text-decoration:none; color:var(--ink); }
   nav.toc a:hover { color:var(--accent); }
   section.group { padding:56px 0 8px; }
@@ -47,28 +56,37 @@
   .ba { display:block; font-size:15px; font-weight:700; color:#222; margin:6px 0 6px; }
   .note { font-size:12px; color:#7a7a7a; }
   footer { background:var(--soft); padding:36px 0; margin-top:40px; font-size:14px; color:var(--grey); }
+  @media (max-width:900px) { header.hero { grid-template-columns:1fr; } header .intro { padding:44px 24px 32px; margin:0; } .mosaic { grid-template-rows:repeat(3,112px); padding:0; } .mosaic span { padding:22px 7px 6px; font-size:11px; } }
   @media (max-width:820px) { .cols { grid-template-columns:1fr; } .gallery { grid-template-columns:1fr; } .gallery figure.wide { grid-column:auto; } }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="intro">
     <div class="eyebrow">Communications Portfolio · Selected Work</div>
     <h1>Margaret Doyle</h1>
-    <div class="sub">Strategic communications and content expert</div>
+    <div class="sub">Web strategy, content, and communications</div>
     <p class="lede">Storyteller, producer, and strategist working across media, bringing clarity to complex ideas, and innovation to content operations, development, and publication.</p>
     <div class="contact"><a href="https://www.linkedin.com/in/magsdoyle/">linkedin.com/in/magsdoyle</a> · <a href="https://whatisyourstory.ca/">whatisyourstory.ca</a></div>
+  </div>
+  <div class="mosaic">
+    <a class="m1" href="#health"><img src="img/hero-praneesh.jpg" alt="The Transit of Care: Praneesh Datt, smiling and wearing a stethoscope, in an exam room"><span>The Transit of Care<small>Photo: Martin Dee</small></span></a>
+    <a href="#technology"><img src="img/hero-catalyst.jpg" alt="Catalyst for Innovation: a researcher studies a small device"><span>Catalyst for Innovation<small>Photo: Martin Dee</small></span></a>
+    <a href="#web"><img src="img/hero-warriors.jpg" alt="Painted Warriors: guests snowshoe through a forest"><span>Painted Warriors<small>Photo: Roam Creative</small></span></a>
+    <a class="m4" href="#technology"><img src="img/hero-faces.jpg" alt="Faces of Research: group portrait of UBC Vanier Scholars"><span>Faces of Research<small>Photo: Martin Dee</small></span></a>
+    <a class="m6" href="#web"><img src="img/hero-brand.jpg" alt="brand.ubc.ca: the university's name reflected in water at sunset"><span>brand.ubc.ca<small>Photo: Martin Dee</small></span></a>
+    <a href="#health"><img src="img/hero-sarah.jpg" alt="The Transit of Care: Sarah Henderson walks through a crowd beside a construction site on Broadway"><span>The Transit of Care<small>Photo: Martin Dee</small></span></a>
   </div>
 </header>
 
 <nav class="toc"><div class="wrap">
-  <a href="#web">Web strategy and content</a>
-  <a href="#technology">Technology and innovation</a>
-  <a href="#health">Health and medicine</a>
-  <a href="#sustainability">Sustainability communications</a>
-  <a href="#corporate">Corporate communications</a>
-  <a href="#marketing">Integrated marketing</a>
+  <a href="#web">Web</a>
+  <a href="#technology">Technology</a>
+  <a href="#health">Health</a>
+  <a href="#sustainability">Sustainability</a>
+  <a href="#corporate">Corporate</a>
+  <a href="#marketing">Marketing</a>
 </div></nav>
 
 <!-- WEB -->
